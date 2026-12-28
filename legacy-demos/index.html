@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meşe Tasarım — 3 Aydınlık Kurumsal Demo (Carousel &amp; Gerçek İçerik)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #F6F8FB;
+      color: #1A2433;
+      min-height: 100vh;
+      padding: 3.5rem 1.5rem;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 3rem; }
+    .badge {
+      display: inline-block;
+      background: #E8F1FC;
+      color: #1D63B8;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 800; margin-bottom: 0.75rem; }
+    header p { color: #56657A; max-width: 660px; margin: 0 auto; font-size: 1rem; line-height: 1.6; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(26, 36, 51, 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(26, 36, 51, 0.1); }
+    .swatch-head {
+      height: 140px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .s1 { background: linear-gradient(135deg, #D9822B 0%, #F2B15C 100%); }
+    .s2 { background: linear-gradient(135deg, #1D63B8 0%, #4A90E2 100%); }
+    .s3 { background: linear-gradient(135deg, #0E8A6D 0%, #34B896 100%); }
+    .dots { display: flex; gap: 0.45rem; }
+    .dots span { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.8); }
+    .swatch-head strong { font-size: 1.3rem; }
+    .body { padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+    .body h2 { font-size: 1.2rem; font-weight: 700; }
+    .body p { font-size: 0.92rem; color: #56657A; line-height: 1.6; flex: 1; }
+    .features { font-size: 0.82rem; color: #334155; background: #F8FAFC; padding: 0.75rem 1rem; border-radius: 10px; }
+    .open { font-weight: 700; font-size: 0.92rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Meşe Tasarım · Gerçek İçerikli 3 Aydınlık Kurumsal Demo</div>
+      <h1>Ferah Renkler, Çalışan Carousel'ler ve Gerçek Veriler</h1>
+      <p>Karanlık tonlar tamamen kaldırıldı. Her demoda <strong>meseahsaptasarim.com</strong>'daki gerçek 16 hizmet, 5 makina parkuru, müşteri yorumları (Gökhan Taş, Ahmet Çetin), iletişim bilgileri ve çalışan slider/carousel bileşenleri yer alıyor.</p>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="demo-1-aydinlik-mese.html">
+        <div class="swatch-head s1">
+          <div class="dots">
+            <span style="background:#FFFFFF"></span>
+            <span style="background:#D9822B"></span>
+            <span style="background:#2B5B84"></span>
+          </div>
+          <strong>01 · Aydınlık Meşe &amp; Bal</strong>
+        </div>
+        <div class="body">
+          <h2>Sıcak, Ferah &amp; Kurumsal</h2>
+          <p>Saf beyaz zemin, canlı bal-meşe vurgular ve gök mavisi kurumsal dengesi. Büyük Hero Carousel + Makina Parkuru Carousel + 16 Gerçek Hizmet.</p>
+          <div class="features">✓ 3 Slayt Hero Carousel · ✓ Makina Carousel · ✓ 16 Hizmet</div>
+          <span class="open" style="color:#D9822B;">Demo 1'i Aç →</span>
+        </div>
+      </a>
+
+      <a class="card" href="demo-2-ferah-safir.html">
+        <div class="swatch-head s2">
+          <div class="dots">
+            <span style="background:#FFFFFF"></span>
+            <span style="background:#1D63B8"></span>
+            <span style="background:#F2994A"></span>
+          </div>
+          <strong>02 · Safir Mavi &amp; Gün Işığı</strong>
+        </div>
+        <div class="body">
+          <h2>Güçlü Kurumsal &amp; Modern</h2>
+          <p>Yüksek güven veren kurumsal safir mavisi, ferah açık mavi zemin ve sıcak turuncu-bal dokunuşlar. Yatay Hizmetler Carousel'i ve Yorumlar Slider'ı.</p>
+          <div class="features">✓ Hero Carousel · ✓ Yatay Hizmet Carousel · ✓ Yorum Slider</div>
+          <span class="open" style="color:#1D63B8;">Demo 2'yi Aç →</span>
+        </div>
+      </a>
+
+      <a class="card" href="demo-3-dogal-zumrut.html">
+        <div class="swatch-head s3">
+          <div class="dots">
+            <span style="background:#FFFFFF"></span>
+            <span style="background:#0E8A6D"></span>
+            <span style="background:#E68A3E"></span>
+          </div>
+          <strong>03 · Doğal Zümrüt &amp; Kayısı</strong>
+        </div>
+        <div class="body">
+          <h2>Canlı, Doğal &amp; Enerjik</h2>
+          <p>İç açıcı zümrüt yeşili, ferah nane-beyaz zemin ve sıcak kayısı/ahşap vurgusu. Tam ekran Hero Carousel, Makina Parkuru ve 16 Hizmet vitrini.</p>
+          <div class="features">✓ Tam Ekran Carousel · ✓ Makina &amp; Proje Slider · ✓ 16 Hizmet</div>
+          <span class="open" style="color:#0E8A6D;">Demo 3'ü Aç →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meşe Tasarım — Ahşap CNC Kesim | Demo 3 (Doğal Zümrüt)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #0E8A6D;
+      --emerald-dark: #096B54;
+      --apricot: #E68A3E;
+      --mint: #F2F9F6;
+      --white: #FFFFFF;
+      --ink: #132A23;
+      --muted: #4E665E;
+      --line: #D5E8E0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--white); color: var(--ink); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; }
+
+    header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 78px; }
+    .brand { font-weight: 800; font-size: 1.2rem; color: var(--emerald); }
+    nav { display: flex; gap: 2rem; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+    nav a:hover { color: var(--emerald); }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.45rem; border-radius: 99px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: var(--emerald-dark); }
+    .btn-apricot { background: var(--apricot); color: #fff; }
+
+    /* Full-Bleed Bright Hero Carousel */
+    .hero-wrap { position: relative; height: 540px; overflow: hidden; }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; display: flex; align-items: center; }
+    .hero-slide.active { opacity: 1; z-index: 2; }
+    .hero-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.82) 48%, rgba(255,255,255,0.12) 100%); }
+    .hero-inner { position: relative; z-index: 3; max-width: 600px; }
+    .hero-inner span { display: inline-block; color: var(--emerald); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .hero-inner h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+    .hero-inner p { color: var(--muted); margin-bottom: 1.75rem; font-size: 1.02rem; }
+    .hero-nav { position: absolute; bottom: 1.5rem; right: 2rem; z-index: 5; display: flex; gap: 0.5rem; }
+    .h-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-weight: 800; font-size: 1.1rem; cursor: pointer; color: var(--emerald); }
+
+    .section { padding: 4.5rem 0; }
+    .section-mint { background: var(--mint); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.25rem; flex-wrap: wrap; gap: 1rem; }
+    .sec-head h2 { font-size: 2rem; font-weight: 800; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .tile { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+    .tile strong { color: var(--emerald); font-size: 0.78rem; text-transform: uppercase; }
+    .tile h3 { font-size: 1.02rem; margin: 0.35rem 0; }
+    .tile p { font-size: 0.84rem; color: var(--muted); }
+
+    .cta-bar { background: var(--emerald); color: #fff; border-radius: 20px; padding: 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    footer { padding: 2rem 0; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+    footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">MEŞE TASARIM</a>
+      <nav>
+        <a href="#hizmetler">Hizmetlerimiz</a>
+        <a href="#iletisim">İletişim</a>
+        <a href="index.html" style="color:var(--apricot);">← Tüm Demolar</a>
+      </nav>
+      <a class="btn btn-emerald" href="https://wa.me/905530552958" target="_blank">0553 055 29 58</a>
+    </div>
+  </header>
+
+  <section class="hero-wrap">
+    <div class="hero-slide active">
+      <img src="assets/hero-showroom.jpg" alt="Meşe Tasarım" />
+      <div class="hero-veil"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <span>MEŞE TASARIM · SULTANBEYLİ / İSTANBUL</span>
+          <h1>Ahşap Tasarımlarınızı Mükemmeliyetle Gerçekleştiriyoruz!</h1>
+          <p>25 yıllık tecrübe ve ISO 9001 kalite anlayışıyla CNC ahşap kesim, kenar bantlama ve özel ölçü mobilya üretimi.</p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a class="btn btn-emerald" href="https://wa.me/905530552958" target="_blank">WhatsApp Teklif Al →</a>
+            <a class="btn btn-apricot" href="#hizmetler">Hizmetlerimiz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="assets/cnc-milling.jpg" alt="CNC Kesim" />
+      <div class="hero-veil"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <span>MOBİLYACILARA ÖZEL FASON CNC</span>
+          <h1>CNC Membran Kapak, 3D Kesim ve Minifix Delik Açma</h1>
+          <p>Delme, kenar bantlama, kesme, CNC ve yatar makina parkurumuzla mobilya üreticilerine hızlı çözüm.</p>
+          <a class="btn btn-emerald" href="https://wa.me/905530552958" target="_blank">Fason Fiyat İste →</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-nav">
+      <button class="h-btn" onclick="switchHero()">‹</button>
+      <button class="h-btn" onclick="switchHero()">›</button>
+    </div>
+  </section>
+
+  <section id="hizmetler" class="section section-mint">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Tüm CNC &amp; Mobilya Hizmetlerimiz</h2>
+        <span style="color:var(--emerald); font-weight:700;">Sultanbeyli Üretim Atölyesi</span>
+      </div>
+      <div class="grid-4">
+        <div class="tile"><strong>CNC</strong><h3>CNC Membran Kapak</h3><p>Özel desenli kapak imalatı.</p></div>
+        <div class="tile"><strong>CNC</strong><h3>3D CNC Kesim</h3><p>Üç boyutlu ahşap işleme.</p></div>
+        <div class="tile"><strong>Plaka</strong><h3>Plywood Kesim</h3><p>Hassas plywood ebatlama.</p></div>
+        <div class="tile"><strong>Plaka</strong><h3>Suntalam &amp; Mdflam</h3><p>Seri ve firesiz kesim.</p></div>
+        <div class="tile"><strong>Bantlama</strong><h3>Eğrikenar Bantlama</h3><p>Kavisli kenar PVC çekim.</p></div>
+        <div class="tile"><strong>Delik</strong><h3>Minifix &amp; Menteşe</h3><p>Standart bağlantı delikleri.</p></div>
+        <div class="tile"><strong>Mobilya</strong><h3>Mutfak Dolabı</h3><p>Özel ölçü modern mutfaklar.</p></div>
+        <div class="tile"><strong>Mimari</strong><h3>Ahşap Merdiven &amp; Panel</h3><p>Merdiven, dressuar ve paneller.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" class="section">
+    <div class="container">
+      <div class="cta-bar">
+        <div>
+          <h2 style="font-size:1.9rem; margin-bottom:0.35rem;">Projeniz için hemen iletişime geçin.</h2>
+          <p style="opacity:0.9;">Battalgazi Mah. Şanlıoğlu Sok. Katipoğlu Camii No 1/a Sultanbeyli / İstanbul · mese.tasarim@hotmail.com</p>
+        </div>
+        <a class="btn btn-apricot" href="https://wa.me/905530552958" target="_blank">WhatsApp: 0553 055 29 58 →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Meşe Tasarım · +90 553 055 29 58 / 0 531 769 58 29</span>
+      <span>Demo 03 · Doğal Zümrüt &amp; Kayısı</span>
+    </div>
+  </footer>
+
+  <script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    function switchHero() {
+      slides[cur].classList.remove('active');
+      cur = (cur + 1) % slides.length;
+      slides[cur].classList.add('active');
+    }
+    setInterval(switchHero, 5500);
+  </script>
+</body>
+</html>
