@@ -57,26 +57,24 @@ export async function POST(req: NextRequest) {
 
     let user = await User.findOne({ email });
 
-    // Hiç kullanıcı yoksa ve varsayılan admin bilgileriyle giriş yapılıyorsa otomatik oluştur
+    // Varsayılan / ENV admin hesabı DB'de yoksa otomatik oluştur
     if (!user && email === defaultEmail && password === defaultPass) {
-      const totalUsers = await User.countDocuments();
-      if (totalUsers === 0) {
-        const passwordHash = await bcrypt.hash(defaultPass, 12);
-        user = await User.create({
-          name: 'Yönetici',
-          email: defaultEmail,
-          passwordHash,
-          role: 'superadmin',
-          tokenVersion: 1,
-        });
-      }
+      const passwordHash = await bcrypt.hash(defaultPass, 12);
+      user = await User.create({
+        name: 'Yönetici',
+        email: defaultEmail,
+        passwordHash,
+        role: 'superadmin',
+        tokenVersion: 1,
+      });
     }
 
     if (!user) {
       return NextResponse.json({ success: false, message: 'E-posta veya şifre hatalı.' }, { status: 401 });
     }
 
-    const valid = await bcrypt.compare(password, user.passwordHash);
+    const storedHash = user.passwordHash || user.password;
+    const valid = storedHash ? await bcrypt.compare(password, storedHash) : false;
     if (!valid) {
       return NextResponse.json({ success: false, message: 'E-posta veya şifre hatalı.' }, { status: 401 });
     }
