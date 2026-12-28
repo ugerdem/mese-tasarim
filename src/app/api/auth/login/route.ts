@@ -18,16 +18,30 @@ export async function POST(req: NextRequest) {
 
     const email = parsed.data.email.toLowerCase();
     const password = parsed.data.password;
+    const defaultEmail = (process.env.ADMIN_EMAIL || 'admin@meseahsaptasarim.com').toLowerCase();
+    const defaultPass = process.env.ADMIN_PASSWORD || 'MeseAdmin2026!';
 
-    const conn = await connectDB();
+    let conn = null;
+    try {
+      conn = await connectDB();
+    } catch (dbErr) {
+      console.error('[POST /api/auth/login] DB connection error:', dbErr);
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            'Veritabanına bağlanılamadı. MongoDB Atlas IP Whitelist (0.0.0.0/0) ve MONGODB_URI ayarını kontrol edin.',
+          detail: (dbErr as Error).message,
+        },
+        { status: 503 }
+      );
+    }
+
     if (!conn) {
-      // Demo / DB bağlı değilken env bilgisiyle giriş desteği
-      const fallbackEmail = (process.env.ADMIN_EMAIL || 'admin@meseahsaptasarim.com').toLowerCase();
-      const fallbackPass = process.env.ADMIN_PASSWORD || 'MeseAdmin2026!';
-      if (email === fallbackEmail && password === fallbackPass) {
+      if (email === defaultEmail && password === defaultPass) {
         const token = await signAdminToken({
           userId: 'demo-admin',
-          email: fallbackEmail,
+          email: defaultEmail,
           name: 'Yönetici (Önizleme)',
           role: 'superadmin',
           tokenVersion: 1,
@@ -35,13 +49,29 @@ export async function POST(req: NextRequest) {
         await setAdminCookie(token);
         return NextResponse.json({
           success: true,
-          user: { name: 'Yönetici (Önizleme)', email: fallbackEmail, role: 'superadmin' },
+          user: { name: 'Yönetici (Önizleme)', email: defaultEmail, role: 'superadmin' },
         });
       }
       return NextResponse.json({ success: false, message: 'E-posta veya şifre hatalı.' }, { status: 401 });
     }
 
-    const user = await User.findOne({ email });
+    let user = await User.findOne({ email });
+
+    // Hiç kullanıcı yoksa ve varsayılan admin bilgileriyle giriş yapılıyorsa otomatik oluştur
+    if (!user && email === defaultEmail && password === defaultPass) {
+      const totalUsers = await User.countDocuments();
+      if (totalUsers === 0) {
+        const passwordHash = await bcrypt.hash(defaultPass, 12);
+        user = await User.create({
+          name: 'Yönetici',
+          email: defaultEmail,
+          passwordHash,
+          role: 'superadmin',
+          tokenVersion: 1,
+        });
+      }
+    }
+
     if (!user) {
       return NextResponse.json({ success: false, message: 'E-posta veya şifre hatalı.' }, { status: 401 });
     }
@@ -69,6 +99,9 @@ export async function POST(req: NextRequest) {
     });
   } catch (err) {
     console.error('[POST /api/auth/login]', err);
-    return NextResponse.json({ success: false, message: 'Giriş sırasında hata oluştu.' }, { status: 500 });
+    return NextResponse.json(
+      { success: false, message: 'Giriş sırasında hata oluştu.', detail: (err as Error).message },
+      { status: 500 }
+    );
   }
 }
